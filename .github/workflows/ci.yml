@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  link-validation:
+    name: Link validation (chunk ${{ matrix.chunk_index }}/${{ matrix.chunk_total }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk_total: [6]
+        chunk_index: [1, 2, 3, 4, 5, 6]
+
+    env:
+      BASE_URL: ${{ vars.BASE_URL || 'https://stg.hdsupplysolutions.com' }}
+      ENV_NAME: ${{ vars.ENV_NAME || 'stg' }}
+      ROUTES_FILE: src/test/data/routes.json
+      CHUNK_TOTAL: ${{ matrix.chunk_total }}
+      CHUNK_INDEX: ${{ matrix.chunk_index }}
+      REQUEST_TIMEOUT_MS: 15000
+      MAX_CONCURRENCY: 8
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run link validation
+        run: npm run test:links
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-chunk-${{ matrix.chunk_index }}
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: warn
+
+      - name: Upload JSON/HTML artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-chunk-${{ matrix.chunk_index }}
+          path: artifacts
+          if-no-files-found: warn

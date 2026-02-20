@@ -1,0 +1,8 @@
+{
+  "default": {
+    "paths": ["src/test/features/**/*.feature"],
+    "require": ["src/test/steps/**/*.ts", "src/test/support/**/*.ts"],
+    "format": ["progress", "html:artifacts/cucumber-report.html"],
+    "publishQuiet": true
+  }
+}

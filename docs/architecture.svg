@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <style>
+      .title{font:700 28px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill:#111;}
+      .sub{font:400 14px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill:#333;}
+      .box{fill:#ffffff; stroke:#111; stroke-width:2; rx:14; ry:14;}
+      .box2{fill:#f7f7f7; stroke:#111; stroke-width:2; rx:14; ry:14;}
+      .txt{font:600 16px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill:#111;}
+      .small{font:400 13px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill:#333;}
+      .arrow{stroke:#111; stroke-width:2.5; fill:none; marker-end:url(#m);}
+    </style>
+    <marker id="m" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#111"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="#ffffff"/>
+
+  <text x="40" y="60" class="title">HTTP Link Validator Framework — Architecture</text>
+  <text x="40" y="90" class="sub">Playwright-based route validation, link checks, soft-404, env-mismatch, and unified reporting</text>
+
+  <!-- Inputs -->
+  <rect x="60" y="140" width="300" height="140" class="box2"/>
+  <text x="90" y="180" class="txt">Inputs</text>
+  <text x="90" y="210" class="small">routes.json (paths)</text>
+  <text x="90" y="235" class="small">.env / CI vars (BASE_URL, chunks)</text>
+  <text x="90" y="260" class="small">Soft-404 regex patterns</text>
+
+  <!-- Runner -->
+  <rect x="450" y="120" width="690" height="220" class="box"/>
+  <text x="480" y="160" class="txt">Playwright Test Runner</text>
+  <text x="480" y="190" class="small">00-link-validation.spec.ts</text>
+  <text x="480" y="215" class="small">• Load + slice routes by CHUNK_INDEX/TOTAL</text>
+  <text x="480" y="240" class="small">• Navigate page, collect analytics (title/h1/canonical/timing)</text>
+  <text x="480" y="265" class="small">• Extract links (HTML + SVG), normalize + de-dupe</text>
+  <text x="480" y="290" class="small">• Validate links in parallel (MAX_CONCURRENCY)</text>
+
+  <!-- Classifiers -->
+  <rect x="450" y="370" width="330" height="160" class="box2"/>
+  <text x="480" y="410" class="txt">Classifiers</text>
+  <text x="480" y="440" class="small">soft404.ts (title/body/h1)</text>
+  <text x="480" y="465" class="small">envMismatch.ts (host mismatch)</text>
+  <text x="480" y="490" class="small">links.ts (HTTP status/timeout)</text>
+
+  <!-- Aggregation -->
+  <rect x="810" y="370" width="330" height="160" class="box2"/>
+  <text x="840" y="410" class="txt">Aggregation</text>
+  <text x="840" y="440" class="small">analyticsStore.ts (run-level state)</text>
+  <text x="840" y="465" class="small">artifacts.ts (JSON writer)</text>
+  <text x="840" y="490" class="small">pageAnalyticsHtml.ts (HTML builder)</text>
+
+  <!-- Outputs -->
+  <rect x="60" y="370" width="300" height="260" class="box"/>
+  <text x="90" y="410" class="txt">Outputs</text>
+  <text x="90" y="440" class="small">artifacts/broken-links.json</text>
+  <text x="90" y="465" class="small">artifacts/working-links.json</text>
+  <text x="90" y="490" class="small">artifacts/soft404-links.json</text>
+  <text x="90" y="515" class="small">artifacts/env-mismatch-links.json</text>
+  <text x="90" y="540" class="small">artifacts/page-analytics.json</text>
+  <text x="90" y="565" class="small">artifacts/page-analytics-report.html</text>
+  <text x="90" y="590" class="small">playwright-report (HTML UI)</text>
+
+  <!-- Finalizer -->
+  <rect x="450" y="560" width="690" height="110" class="box"/>
+  <text x="480" y="600" class="txt">Finalizer</text>
+  <text x="480" y="630" class="small">99-attach-page-analytics.spec.ts generates + attaches one HTML report</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M360 210 C400 210, 420 210, 450 210"/>
+  <path class="arrow" d="M795 340 C795 350, 795 355, 615 370"/>
+  <path class="arrow" d="M780 450 C800 450, 805 450, 810 450"/>
+  <path class="arrow" d="M450 620 C400 620, 370 600, 360 560 C350 520, 350 500, 360 470"/>
+  <path class="arrow" d="M450 450 C410 450, 395 450, 360 450"/>
+  <path class="arrow" d="M975 530 C975 550, 975 555, 975 560"/>
+</svg>
